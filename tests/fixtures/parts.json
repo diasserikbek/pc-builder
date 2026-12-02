@@ -1,31 +1,42 @@
 [
-  {
-    "kind": "gpu",
-    "name": "GIGABYTE GeForce GTX 1660 Super",
-    "price_kzt": 138990,
-    "vram_gb": 6,
-    "power_w": 125,
-    "recommended_psu_w": 450,
-    "pcie_8pin_connectors": 1,
-    "needs_12vhpwr": false
-  },
-  {
-    "kind": "gpu",
-    "name": "Palit RTX 5060 Ti INFINITY 3",
-    "price_kzt": 492990,
-    "vram_gb": 16,
-    "power_w": 180,
-    "recommended_psu_w": 600,
-    "pcie_8pin_connectors": 1,
-    "needs_12vhpwr": false
-  },
-  {
-    "kind": "cpu",
-    "name": "AMD Ryzen 7 7800X3D",
-    "price_kzt": 299990,
-    "socket": "AM5",
-    "tdp_w": 120,
-    "cores": 8,
-    "has_igpu": true
-  }
+  {"kind": "cpu", "name": "AMD Ryzen 5 5600", "price_kzt": 50000, "socket": "AM4", "tdp_w": 65, "cores": 6, "has_igpu": false},
+  {"kind": "cpu", "name": "AMD Ryzen 5 7600", "price_kzt": 95000, "socket": "AM5", "tdp_w": 65, "cores": 6, "has_igpu": true},
+  {"kind": "cpu", "name": "AMD Ryzen 7 7800X3D", "price_kzt": 299990, "socket": "AM5", "tdp_w": 120, "cores": 8, "has_igpu": true},
+  {"kind": "cpu", "name": "Intel Core i5-12400F", "price_kzt": 55000, "socket": "LGA1700", "tdp_w": 65, "cores": 6, "has_igpu": false},
+  {"kind": "cpu", "name": "Intel Core i5-14400", "price_kzt": 105000, "socket": "LGA1700", "tdp_w": 65, "cores": 10, "has_igpu": true},
+  {"kind": "cpu", "name": "Intel Core i7-14700K", "price_kzt": 190000, "socket": "LGA1700", "tdp_w": 125, "cores": 20, "has_igpu": true},
+
+  {"kind": "motherboard", "name": "ASRock A520M-HVS", "price_kzt": 32000, "socket": "AM4", "chipset": "A520", "memory_type": "DDR4", "ram_slots": 2, "max_ram_gb": 64, "m2_slots": 1, "sata_ports": 4, "form_factor": "Micro-ATX"},
+  {"kind": "motherboard", "name": "ASUS PRIME B550M-A", "price_kzt": 50000, "socket": "AM4", "chipset": "B550", "memory_type": "DDR4", "ram_slots": 4, "max_ram_gb": 128, "m2_slots": 2, "sata_ports": 4, "form_factor": "Micro-ATX"},
+  {"kind": "motherboard", "name": "MSI PRO B650M-A WIFI", "price_kzt": 75000, "socket": "AM5", "chipset": "B650", "memory_type": "DDR5", "ram_slots": 4, "max_ram_gb": 192, "m2_slots": 2, "sata_ports": 4, "form_factor": "Micro-ATX"},
+  {"kind": "motherboard", "name": "GIGABYTE B650 AORUS ELITE AX", "price_kzt": 110000, "socket": "AM5", "chipset": "B650", "memory_type": "DDR5", "ram_slots": 4, "max_ram_gb": 192, "m2_slots": 3, "sata_ports": 4, "form_factor": "ATX"},
+  {"kind": "motherboard", "name": "MSI PRO B760M-A DDR4", "price_kzt": 60000, "socket": "LGA1700", "chipset": "B760", "memory_type": "DDR4", "ram_slots": 4, "max_ram_gb": 128, "m2_slots": 2, "sata_ports": 4, "form_factor": "Micro-ATX"},
+  {"kind": "motherboard", "name": "ASUS PRIME B760M-A WIFI", "price_kzt": 70000, "socket": "LGA1700", "chipset": "B760", "memory_type": "DDR5", "ram_slots": 4, "max_ram_gb": 192, "m2_slots": 2, "sata_ports": 4, "form_factor": "Micro-ATX"},
+
+  {"kind": "ram", "name": "Kingston FURY Beast DDR4 2x8GB 3200MHz", "price_kzt": 20000, "memory_type": "DDR4", "modules": 2, "capacity_per_module_gb": 8, "speed_mhz": 3200},
+  {"kind": "ram", "name": "Kingston FURY Beast DDR4 2x16GB 3600MHz", "price_kzt": 38000, "memory_type": "DDR4", "modules": 2, "capacity_per_module_gb": 16, "speed_mhz": 3600},
+  {"kind": "ram", "name": "Kingston FURY Beast DDR4 4x8GB 3200MHz", "price_kzt": 40000, "memory_type": "DDR4", "modules": 4, "capacity_per_module_gb": 8, "speed_mhz": 3200},
+  {"kind": "ram", "name": "Kingston FURY Beast DDR5 1x16GB 5600MHz", "price_kzt": 25000, "memory_type": "DDR5", "modules": 1, "capacity_per_module_gb": 16, "speed_mhz": 5600},
+  {"kind": "ram", "name": "Kingston FURY Beast DDR5 2x16GB 6000MHz", "price_kzt": 50000, "memory_type": "DDR5", "modules": 2, "capacity_per_module_gb": 16, "speed_mhz": 6000},
+  {"kind": "ram", "name": "G.Skill Flare X5 DDR5 2x32GB 6000MHz", "price_kzt": 95000, "memory_type": "DDR5", "modules": 2, "capacity_per_module_gb": 32, "speed_mhz": 6000},
+
+  {"kind": "gpu", "name": "MSI GeForce RTX 3050 VENTUS 2X 6G OC", "price_kzt": 95000, "vram_gb": 6, "power_w": 70, "recommended_psu_w": 300, "pcie_8pin_connectors": 0, "needs_12vhpwr": false},
+  {"kind": "gpu", "name": "GIGABYTE GeForce GTX 1660 Super", "price_kzt": 138990, "vram_gb": 6, "power_w": 125, "recommended_psu_w": 450, "pcie_8pin_connectors": 1, "needs_12vhpwr": false},
+  {"kind": "gpu", "name": "Sapphire PULSE Radeon RX 7600 8GB", "price_kzt": 140000, "vram_gb": 8, "power_w": 165, "recommended_psu_w": 550, "pcie_8pin_connectors": 1, "needs_12vhpwr": false},
+  {"kind": "gpu", "name": "Sapphire PULSE Radeon RX 7800 XT 16GB", "price_kzt": 300000, "vram_gb": 16, "power_w": 263, "recommended_psu_w": 700, "pcie_8pin_connectors": 2, "needs_12vhpwr": false},
+  {"kind": "gpu", "name": "Palit RTX 5060 Ti INFINITY 3", "price_kzt": 492990, "vram_gb": 16, "power_w": 180, "recommended_psu_w": 600, "pcie_8pin_connectors": 1, "needs_12vhpwr": false},
+  {"kind": "gpu", "name": "GIGABYTE GeForce RTX 5070 Ti WINDFORCE OC 16G", "price_kzt": 600000, "vram_gb": 16, "power_w": 300, "recommended_psu_w": 750, "pcie_8pin_connectors": 0, "needs_12vhpwr": true},
+
+  {"kind": "psu", "name": "Aerocool VX PLUS 450W", "price_kzt": 15230, "wattage_w": 450, "efficiency": null, "pcie_8pin_connectors": 1, "has_12vhpwr": false},
+  {"kind": "psu", "name": "DeepCool PK550D 550W", "price_kzt": 25000, "wattage_w": 550, "efficiency": "80+ Bronze", "pcie_8pin_connectors": 2, "has_12vhpwr": false},
+  {"kind": "psu", "name": "DeepCool PK650D 650W", "price_kzt": 30000, "wattage_w": 650, "efficiency": "80+ Bronze", "pcie_8pin_connectors": 2, "has_12vhpwr": false},
+  {"kind": "psu", "name": "Cooler Master MWE Gold 750 V2", "price_kzt": 45000, "wattage_w": 750, "efficiency": "80+ Gold", "pcie_8pin_connectors": 4, "has_12vhpwr": false},
+  {"kind": "psu", "name": "be quiet! Pure Power 12 M 850W", "price_kzt": 65000, "wattage_w": 850, "efficiency": "80+ Gold", "pcie_8pin_connectors": 2, "has_12vhpwr": true},
+
+  {"kind": "ssd", "name": "Samsung 870 EVO 500GB", "price_kzt": 30000, "interface": "SATA", "form_factor": "2.5in", "capacity_gb": 500, "pcie_gen": null},
+  {"kind": "ssd", "name": "WD Blue SA510 M.2 500GB", "price_kzt": 25000, "interface": "SATA", "form_factor": "M.2", "capacity_gb": 500, "pcie_gen": null},
+  {"kind": "ssd", "name": "Crucial P3 500GB", "price_kzt": 22000, "interface": "NVMe", "form_factor": "M.2", "capacity_gb": 500, "pcie_gen": 3},
+  {"kind": "ssd", "name": "Kingston NV3 1TB", "price_kzt": 35000, "interface": "NVMe", "form_factor": "M.2", "capacity_gb": 1000, "pcie_gen": 4},
+  {"kind": "ssd", "name": "WD Black SN850X 2TB", "price_kzt": 85000, "interface": "NVMe", "form_factor": "M.2", "capacity_gb": 2000, "pcie_gen": 4},
+  {"kind": "ssd", "name": "Crucial T705 1TB", "price_kzt": 110000, "interface": "NVMe", "form_factor": "M.2", "capacity_gb": 1000, "pcie_gen": 5}
 ]
