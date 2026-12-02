@@ -1,0 +1,31 @@
+[
+  {
+    "kind": "gpu",
+    "name": "GIGABYTE GeForce GTX 1660 Super",
+    "price_kzt": 138990,
+    "vram_gb": 6,
+    "power_w": 125,
+    "recommended_psu_w": 450,
+    "pcie_8pin_connectors": 1,
+    "needs_12vhpwr": false
+  },
+  {
+    "kind": "gpu",
+    "name": "Palit RTX 5060 Ti INFINITY 3",
+    "price_kzt": 492990,
+    "vram_gb": 16,
+    "power_w": 180,
+    "recommended_psu_w": 600,
+    "pcie_8pin_connectors": 1,
+    "needs_12vhpwr": false
+  },
+  {
+    "kind": "cpu",
+    "name": "AMD Ryzen 7 7800X3D",
+    "price_kzt": 299990,
+    "socket": "AM5",
+    "tdp_w": 120,
+    "cores": 8,
+    "has_igpu": true
+  }
+]

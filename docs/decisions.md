@@ -22,3 +22,14 @@ Newest last. Each entry: date, decision, why, alternatives considered.
 
 **Decision:** v1 covers the CPU, GPU, motherboard, RAM, PSU and SSD; use cases are gaming and coding/office; 1–2 shops.
 **Why:** This is the smallest scope that still exercises the important compatibility rules (socket, memory type, power).
+
+## 2026-12-02: A part's price is always the real shop price
+
+**Decision:** `price_kzt` is an integer number of tenge and must be greater than 0. The "owned parts cost 0" rule is applied by the optimizer when it totals a build, not stored on the part.
+**Why:** A price of 0 in the data always means a scraping or data-entry error, so validation can catch it. Keeping the real price of owned parts also lets explanations say how much the user saved.
+**Alternatives:** Allow `price_kzt = 0` for owned parts. Rejected because it mixes facts about the part with facts about one user's build.
+
+## 2026-12-02: Part models reject unknown fields
+
+**Decision:** All part models use `extra="forbid"`.
+**Why:** By default Pydantic silently drops unknown fields, so a typo like `"soket"` in a fixture or scraper output would lose data without an error.
