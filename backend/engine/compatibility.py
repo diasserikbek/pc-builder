@@ -23,3 +23,18 @@ def check_socket(build: Build) -> list[Problem]:
             )
         )
     return problems
+
+
+def check_memory_type(build: Build) -> list[Problem]:
+    problems: list[Problem] = []
+    if build.ram.memory_type != build.motherboard.memory_type:
+        problems.append(
+            Problem(
+                code="memory_type_mismatch",
+                message=(
+                    f"{build.ram.name} uses {build.ram.memory_type}, "
+                    f"but {build.motherboard.name} supports {build.motherboard.memory_type}."
+                ),
+            )
+        )
+    return problems
