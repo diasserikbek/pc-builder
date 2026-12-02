@@ -73,3 +73,14 @@ class SSD(Part):
 # Any part. Pydantic reads "kind" to decide which class to build, so a JSON list
 # that mixes CPUs, GPUs and so on loads each item into the right class.
 AnyPart = Annotated[CPU | Motherboard | RAM | GPU | PSU | SSD, Field(discriminator="kind")]
+
+
+class Build(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    cpu: CPU
+    motherboard: Motherboard
+    ram: RAM
+    gpu: GPU | None = None  # None: the CPU's integrated graphics drive the display
+    psu: PSU
+    ssd: SSD  # required: an SSD the user owns is still in the build, at cost 0

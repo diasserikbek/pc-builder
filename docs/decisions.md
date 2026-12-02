@@ -33,3 +33,9 @@ Newest last. Each entry: date, decision, why, alternatives considered.
 
 **Decision:** All part models use `extra="forbid"`.
 **Why:** By default Pydantic silently drops unknown fields, so a typo like `"soket"` in a fixture or scraper output would lose data without an error.
+
+## 2026-12-02: A build always has an SSD; the GPU is optional
+
+**Decision:** `Build.ssd` is required. `Build.gpu` is optional, because a CPU with integrated graphics can drive the display.
+**Why:** A PC without storage can't run an operating system. A user who already owns an SSD is handled by the owned-parts rule: their SSD is in the build at cost 0.
+**Alternatives:** Make `ssd` optional for users who bring their own drive. Rejected because it duplicates what owned parts already do.
