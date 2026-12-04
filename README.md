@@ -16,6 +16,7 @@ The LLM never picks parts. It only interprets the request and explains the resul
 ## Planned features
 
 - [ ] Scrapers for 1–2 Kazakh shops
+- [ ] Matching the same part across shops with embeddings (pgvector)
 - [ ] Compatibility checks (socket, RAM type, PSU wattage, form factor)
 - [ ] Budget optimizer for gaming and coding/office use cases
 - [ ] Parts you already own are fixed constraints that cost nothing
@@ -26,6 +27,11 @@ The LLM never picks parts. It only interprets the request and explains the resul
 - [ ] Web frontend
 
 v1 covers the CPU, GPU, motherboard, RAM, PSU and SSD.
+
+### Planned for v2
+
+- [ ] Agent with tools: the LLM calls the engine (`search_parts`, `check_compatibility`, `optimize_build`) to handle follow-up requests such as *"swap the GPU for an AMD one and stay under 450k"*
+- [ ] RAG over benchmarks and reviews: explanations cite retrieved test results, for example expected FPS in a given game
 
 ## Layout
 
