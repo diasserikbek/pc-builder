@@ -2,6 +2,7 @@
   {
     "kind": "cpu",
     "name": "AMD Ryzen 5 5600",
+    "chip": "Ryzen 5 5600",
     "price_kzt": 50000,
     "socket": "AM4",
     "tdp_w": 65,
@@ -11,6 +12,7 @@
   {
     "kind": "cpu",
     "name": "AMD Ryzen 5 7600",
+    "chip": "Ryzen 5 7600",
     "price_kzt": 95000,
     "socket": "AM5",
     "tdp_w": 65,
@@ -20,6 +22,7 @@
   {
     "kind": "cpu",
     "name": "AMD Ryzen 7 7800X3D",
+    "chip": "Ryzen 7 7800X3D",
     "price_kzt": 299990,
     "socket": "AM5",
     "tdp_w": 120,
@@ -29,6 +32,7 @@
   {
     "kind": "cpu",
     "name": "Intel Core i5-12400F",
+    "chip": "Core i5-12400F",
     "price_kzt": 55000,
     "socket": "LGA1700",
     "tdp_w": 65,
@@ -38,6 +42,7 @@
   {
     "kind": "cpu",
     "name": "Intel Core i5-14400",
+    "chip": "Core i5-14400",
     "price_kzt": 105000,
     "socket": "LGA1700",
     "tdp_w": 65,
@@ -47,13 +52,13 @@
   {
     "kind": "cpu",
     "name": "Intel Core i7-14700K",
+    "chip": "Core i7-14700K",
     "price_kzt": 190000,
     "socket": "LGA1700",
     "tdp_w": 125,
     "cores": 20,
     "has_igpu": true
   },
-
   {
     "kind": "motherboard",
     "name": "ASRock A520M-HVS",
@@ -132,7 +137,6 @@
     "sata_ports": 4,
     "form_factor": "Micro-ATX"
   },
-
   {
     "kind": "ram",
     "name": "Kingston FURY Beast DDR4 2x8GB 3200MHz",
@@ -187,10 +191,10 @@
     "capacity_per_module_gb": 32,
     "speed_mhz": 6000
   },
-
   {
     "kind": "gpu",
     "name": "MSI GeForce RTX 3050 VENTUS 2X 6G OC",
+    "chip": "RTX 3050 6GB",
     "price_kzt": 95000,
     "vram_gb": 6,
     "power_w": 70,
@@ -201,6 +205,7 @@
   {
     "kind": "gpu",
     "name": "GIGABYTE GeForce GTX 1660 Super",
+    "chip": "GTX 1660 Super",
     "price_kzt": 138990,
     "vram_gb": 6,
     "power_w": 125,
@@ -211,6 +216,7 @@
   {
     "kind": "gpu",
     "name": "Sapphire PULSE Radeon RX 7600 8GB",
+    "chip": "RX 7600",
     "price_kzt": 140000,
     "vram_gb": 8,
     "power_w": 165,
@@ -221,6 +227,7 @@
   {
     "kind": "gpu",
     "name": "Sapphire PULSE Radeon RX 7800 XT 16GB",
+    "chip": "RX 7800 XT",
     "price_kzt": 300000,
     "vram_gb": 16,
     "power_w": 263,
@@ -231,6 +238,7 @@
   {
     "kind": "gpu",
     "name": "Palit RTX 5060 Ti INFINITY 3",
+    "chip": "RTX 5060 Ti 16GB",
     "price_kzt": 492990,
     "vram_gb": 16,
     "power_w": 180,
@@ -241,6 +249,7 @@
   {
     "kind": "gpu",
     "name": "GIGABYTE GeForce RTX 5070 Ti WINDFORCE OC 16G",
+    "chip": "RTX 5070 Ti",
     "price_kzt": 600000,
     "vram_gb": 16,
     "power_w": 300,
@@ -248,7 +257,6 @@
     "pcie_8pin_connectors": 0,
     "needs_12vhpwr": true
   },
-
   {
     "kind": "psu",
     "name": "Aerocool VX PLUS 450W",
@@ -294,7 +302,6 @@
     "pcie_8pin_connectors": 2,
     "has_12vhpwr": true
   },
-
   {
     "kind": "ssd",
     "name": "Samsung 870 EVO 500GB",

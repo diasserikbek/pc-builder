@@ -19,6 +19,7 @@ class Part(BaseModel):
 
 class CPU(Part):
     kind: Literal["cpu"] = "cpu"
+    chip: str  # e.g. "Ryzen 5 7600"; the key for its benchmark numbers
     socket: Socket
     tdp_w: int = Field(gt=0, lt=300)
     cores: int = Field(gt=0, le=64)
@@ -47,6 +48,7 @@ class RAM(Part):
 
 class GPU(Part):
     kind: Literal["gpu"] = "gpu"
+    chip: str  # e.g. "RTX 5070 Ti"; all brands' cards on one chip share its benchmark
     vram_gb: int = Field(gt=0, le=48)
     power_w: int = Field(gt=0, lt=700)  # total board power
     recommended_psu_w: int = Field(gt=0, le=2000)

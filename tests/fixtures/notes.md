@@ -34,6 +34,7 @@
 - Some names start with the category word ("Видеокарта ..."); strip it.
 - One letter changes the product: "B650M AORUS ELITE AX ICE" is a different board from "B650 AORUS ELITE AX" (M = Micro-ATX). Match parts on exact model or part number, never on similar-looking names.
 - Shops may split a 6+2 pin PCIe connector into two rows ("6-pin: 2", "2-pin: 2"). That is 2 connectors, not 4.
+- Some chips are sold in versions that perform differently under one name: RTX 3050 6GB vs 8GB, RTX 5060 Ti 8GB vs 16GB. The scraper must read the VRAM to pick the right `chip`.
 
 ## Design questions (decided 2026-12-05, see docs/decisions.md)
 

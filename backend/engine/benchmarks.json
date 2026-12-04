@@ -1,0 +1,18 @@
+{
+  "cpu": {
+    "Ryzen 5 5600": {"gaming": 63, "multicore": 31},
+    "Ryzen 5 7600": {"gaming": 80, "multicore": 41},
+    "Ryzen 7 7800X3D": {"gaming": 100, "multicore": 51},
+    "Core i5-12400F": {"gaming": 68, "multicore": 34},
+    "Core i5-14400": {"gaming": 72, "multicore": 50},
+    "Core i7-14700K": {"gaming": 88, "multicore": 100}
+  },
+  "gpu": {
+    "RTX 3050 6GB": {"perf": 36},
+    "GTX 1660 Super": {"perf": 43},
+    "RX 7600": {"perf": 70},
+    "RTX 5060 Ti 16GB": {"perf": 100},
+    "RX 7800 XT": {"perf": 120},
+    "RTX 5070 Ti": {"perf": 165}
+  }
+}

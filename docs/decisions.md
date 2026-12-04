@@ -62,3 +62,28 @@ Newest last. Each entry: date, decision, why, alternatives considered.
 
 **Decision:** v1 does not check: whether a board's M.2 slots accept SATA M.2 drives (some are NVMe-only), case size or GPU length (cases aren't in v1), CPU cooler height or included cooler, or BIOS updates needed for newer CPUs on older boards.
 **Why:** The data for these isn't in the part models yet. Each can become one more rule later.
+
+## 2026-12-05: Performance comes from benchmark numbers per chip
+
+**Decision:** Each CPU and GPU has a `chip` field (e.g. `"RTX 5070 Ti"`). `backend/engine/benchmarks.json` maps each chip to relative performance numbers from public reviews: one number per GPU chip (RTX 5060 Ti 16GB = 100), and two per CPU chip, `gaming` (Ryzen 7 7800X3D = 100) and `multicore` (Core i7-14700K = 100).
+**Why:** Specs don't predict performance: the RTX 5060 Ti and RX 7800 XT both have 16 GB but very different speed, and the 8-core 7800X3D beats the 10-core i5-14400 in games. Products built on the same chip perform within a few percent, so the market needs a few dozen numbers, not one per shop listing. CPUs get two numbers because gaming and multi-core rankings differ.
+**Alternatives:** Derive performance from specs (cores, clocks, VRAM). Rejected as wrong too often. Store a number on every product. Rejected because the same number would be copied across many listings and drift apart.
+
+## 2026-12-05: Build score is a weighted geometric mean of CPU and GPU performance
+
+**Decision:** `score = GPU^w × CPU^(1−w) × ram_factor × ssd_factor`, with three profiles:
+
+| Profile | GPU weight `w` | CPU number used |
+|---|---|---|
+| `gaming_gpu_heavy` (graphics-heavy games, high settings) | 0.7 | `gaming` |
+| `gaming_cpu_heavy` (strategy, esports at high FPS, Dota 2) | 0.45 | `gaming` |
+| `office` (office work, coding) | 0, GPU ignored | `multicore` |
+
+`ram_factor` and `ssd_factor` are 1.0 at "enough" and lower below it, with no bonus above it. RAM "enough": 16 GB office, 32 GB gaming, one step more with heavy multitasking. SSD "enough": 500 GB office, 1 TB gaming. Price is not part of the score; the optimizer maximizes score within the budget, and the cheaper build wins a tie.
+**Why:** A geometric mean punishes unbalanced builds (a fast GPU with a weak CPU) that an ordinary average would rate highly. Weights express what matters for each use. The profile split follows what limits frame rate (GPU or CPU), not game genre: competitive shooters at very high FPS are CPU-limited. A geometric mean also ignores the scale of each benchmark, because rescaling one number multiplies every build's score by the same constant.
+**Alternatives:** Weighted arithmetic sum (rewards unbalanced builds). One gaming profile (ignores CPU-heavy games). The weights and factors are first guesses, to be checked with evals in week 4.
+
+## 2026-12-05: GPU compute for work is v2
+
+**Decision:** The `office` profile ignores the GPU in v1. Using the GPU for work (machine learning, 3D rendering) is planned for v2.
+**Why:** It needs extra data, such as CUDA support and VRAM requirements, that the part models don't have.

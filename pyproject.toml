@@ -29,6 +29,9 @@ dev = [
 [tool.setuptools.packages.find]
 include = ["backend*", "evals*"]
 
+[tool.setuptools.package-data]
+"backend.engine" = ["*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 

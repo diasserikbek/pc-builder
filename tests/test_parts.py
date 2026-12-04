@@ -11,6 +11,7 @@ FIXTURE = Path(__file__).parent / "fixtures" / "parts.json"
 VALID_CPU = {
     "name": "AMD Ryzen 5 7600",
     "price_kzt": 95000,
+    "chip": "Ryzen 5 7600",
     "socket": "AM5",
     "tdp_w": 65,
     "cores": 6,
