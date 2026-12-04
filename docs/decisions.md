@@ -39,3 +39,26 @@ Newest last. Each entry: date, decision, why, alternatives considered.
 **Decision:** `Build.ssd` is required. `Build.gpu` is optional, because a CPU with integrated graphics can drive the display.
 **Why:** A PC without storage can't run an operating system. A user who already owns an SSD is handled by the owned-parts rule: their SSD is in the build at cost 0.
 **Alternatives:** Make `ssd` optional for users who bring their own drive. Rejected because it duplicates what owned parts already do.
+
+## 2026-12-05: Compatibility rules return a list of problems
+
+**Decision:** Each rule is a function `Build -> list[Problem]`. `check_build` runs every rule in `RULES` and joins their lists; a build is compatible when the result is empty. Each `Problem` has a short `code` and a message that names the parts and the numbers.
+**Why:** The user sees every problem at once, the LLM can explain a problem from its message, tests can assert which rule failed, and a new rule is one function plus one line in `RULES`.
+**Alternatives:** Return `True`/`False`. Rejected because it can't say what is wrong or report several problems.
+
+## 2026-12-05: PSU wattage = estimated load × 1.3, at least the GPU maker's recommendation
+
+**Decision:** Required wattage is `(CPU tdp_w + GPU power_w + 75 W) × 1.3`, rounded up, and never below the GPU's `recommended_psu_w`. The 75 W covers the motherboard, RAM, SSD and fans.
+**Why:** 30% headroom covers short GPU power spikes, Intel CPUs drawing more than their base power under load (`tdp_w` is Intel's base power: the i7-14700K can draw 253 W), and PSU ageing. GPU makers' recommendations already include a typical CPU, so they set a floor.
+**Alternatives:** Only the GPU recommendation (ignores CPU differences and office builds without a GPU). Store each CPU's maximum turbo power (more accurate; revisit if Intel builds come out underpowered).
+
+## 2026-12-05: A 12VHPWR GPU needs a PSU with a native 12VHPWR cable
+
+**Decision:** A GPU with `needs_12vhpwr` is only compatible with a PSU that has `has_12vhpwr`, even though most such GPUs ship with an adapter from 8-pin cables.
+**Why:** The users are beginners, and badly seated adapters are a known cause of melted 16-pin connectors. Rejecting a few workable combinations is better than recommending a risky one.
+**Alternatives:** Accept a PSU with enough 8-pin connectors for the adapter. Needs the adapter's cable count per GPU, which the data doesn't have.
+
+## 2026-12-05: Known gaps in the v1 compatibility rules
+
+**Decision:** v1 does not check: whether a board's M.2 slots accept SATA M.2 drives (some are NVMe-only), case size or GPU length (cases aren't in v1), CPU cooler height or included cooler, or BIOS updates needed for newer CPUs on older boards.
+**Why:** The data for these isn't in the part models yet. Each can become one more rule later.

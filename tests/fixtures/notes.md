@@ -35,7 +35,7 @@
 - One letter changes the product: "B650M AORUS ELITE AX ICE" is a different board from "B650 AORUS ELITE AX" (M = Micro-ATX). Match parts on exact model or part number, never on similar-looking names.
 - Shops may split a 6+2 pin PCIe connector into two rows ("6-pin: 2", "2-pin: 2"). That is 2 connectors, not 4.
 
-## Open design questions
+## Design questions (decided 2026-12-05, see docs/decisions.md)
 
-- Most 12VHPWR GPUs ship with an adapter from 8-pin cables. Should a PSU without 12VHPWR but with enough 8-pin connectors count as compatible?
-- Should the PSU check use Intel's base power or max turbo power?
+- 12VHPWR GPUs need a PSU with a native 12VHPWR cable; adapters from 8-pin cables don't count.
+- The PSU check uses base power plus 30% headroom, and never less than the GPU maker's recommendation.

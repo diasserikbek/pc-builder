@@ -23,7 +23,8 @@ An AI-powered PC builder for the Kazakhstan market, built as a portfolio project
 
 ## Working rules
 
-- **For `backend/engine/` and `evals/`, explain approaches and review my code. Don't write it for me.** Hints, pseudocode-level discussion of trade-offs, pointing out bugs and suggesting tests to add are fine. Writing the implementation is not.
+- **For the optimizer and scoring in `backend/engine/`, and for `evals/`, explain approaches and review my code. Don't write it for me.** Hints, pseudocode-level discussion of trade-offs, pointing out bugs and suggesting tests to add are fine. Writing the implementation is not.
+- Compatibility rules (`backend/engine/compatibility.py`) may be written by Claude; I review them. (Decided 2026-12-05, after I wrote the first two rules myself.)
 - Boilerplate, config and frontend are fine to generate.
 
 ## Commands
