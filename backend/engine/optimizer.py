@@ -1,0 +1,85 @@
+from itertools import product
+
+from backend.engine.compatibility import check_build
+from backend.engine.parts import AnyPart, Build
+from backend.engine.scoring import Profile, score_build
+
+
+def group_by_kind(parts: list[AnyPart]) -> dict[str, list[AnyPart]]:
+    """Split a mixed list of parts into {"cpu": [...], "gpu": [...], ...}."""
+    by_kind: dict[str, list[AnyPart]] = {}
+    for part in parts:
+        kind = part.kind
+        if kind not in by_kind:
+            by_kind[kind] = []
+        by_kind[kind].append(part)
+    return by_kind
+
+
+def build_price(build: Build) -> int:
+    """Total price of the build in tenge. A build without a GPU pays nothing for one."""
+    total = (
+        build.cpu.price_kzt
+        + build.motherboard.price_kzt
+        + build.ram.price_kzt
+        + build.psu.price_kzt
+        + build.ssd.price_kzt
+    )
+    if build.gpu is not None:
+        total += build.gpu.price_kzt
+    return total
+
+
+def optimize(
+    parts: list[AnyPart],
+    budget_kzt: int,
+    profile: Profile,
+    heavy_multitasking: bool = False,
+) -> Build | None:
+    """The highest-scoring compatible build within the budget, or None.
+
+    Tries every combination of parts (brute force). On equal scores the cheaper
+    build wins. A build that scores 0 (a gaming build without a GPU) is never
+    returned: it is useless for that profile.
+    """
+    by_kind = group_by_kind(parts)
+
+    best_build: Build | None = None
+    best_score = 0.0
+    best_price = 0
+
+    for cpu, gpu, ram, motherboard, psu, ssd in product(
+        by_kind["cpu"],
+        by_kind["gpu"] + [None],  # None: no graphics card, the CPU's graphics are used
+        by_kind["ram"],
+        by_kind["motherboard"],
+        by_kind["psu"],
+        by_kind["ssd"],
+    ):
+        # 1. Price first: adding six numbers is much faster than the checks below,
+        #    and most combinations are too expensive.
+        price = (
+            cpu.price_kzt
+            + ram.price_kzt
+            + motherboard.price_kzt
+            + psu.price_kzt
+            + ssd.price_kzt
+            + (gpu.price_kzt if gpu is not None else 0)
+        )
+        if price > budget_kzt:
+            continue
+
+        # 2. Compatibility: skip builds with any problem.
+        build = Build(cpu=cpu, gpu=gpu, ram=ram, motherboard=motherboard, psu=psu, ssd=ssd)
+        if check_build(build):
+            continue
+
+        # 3. Score: keep the build if it beats the best so far.
+        score = score_build(build, profile, heavy_multitasking)
+        if score <= 0:
+            continue
+        is_better = score > best_score or (score == best_score and price < best_price)
+        if best_build is None or is_better:
+            best_build, best_score, best_price = build, score, price
+
+    return best_build

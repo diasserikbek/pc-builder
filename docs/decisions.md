@@ -87,3 +87,9 @@ Newest last. Each entry: date, decision, why, alternatives considered.
 
 **Decision:** The `office` profile ignores the GPU in v1. Using the GPU for work (machine learning, 3D rendering) is planned for v2.
 **Why:** It needs extra data, such as CUDA support and VRAM requirements, that the part models don't have.
+
+## 2026-12-13: Brute-force optimizer first
+
+**Decision:** `optimize()` tries every combination of parts, skips builds over budget (checked first, because it is cheapest) or with compatibility problems, and returns the highest-scoring one. On equal scores the cheaper build wins. A build that scores 0 is never returned, so a gaming request with a budget too small for a graphics card gets `None`, not a PC without one.
+**Why:** With the fixture's ~45,000 combinations brute force takes well under a second and is obviously correct, so it is the reference that a faster search can be tested against.
+**Alternatives:** Start with a smarter search (pruning parts that are both pricier and slower). Planned next, once real shop data makes brute force too slow.
