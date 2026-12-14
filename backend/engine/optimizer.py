@@ -5,6 +5,54 @@ from backend.engine.parts import AnyPart, Build
 from backend.engine.scoring import Profile, score_build
 
 
+def optimize_fast(
+    parts: list[AnyPart], budget_kzt: int, profile: Profile, heavy_multitasking: bool = False):
+    by_kind = group_by_kind(parts)
+    best_build, best_score, best_price = None, 0.0, 0
+
+    for cpu in by_kind["cpu"]:
+        for motherboard in by_kind["motherboard"]:
+            if cpu.socket != motherboard.socket:
+                continue
+            for ram in by_kind["ram"]:
+                if ram.memory_type != motherboard.memory_type:
+                    continue
+                for gpu, psu, ssd in product(
+                    by_kind["gpu"] + [None],
+                    by_kind["psu"],
+                    by_kind["ssd"],
+                ):
+                    price = (
+                        cpu.price_kzt
+                        + ram.price_kzt
+                        + motherboard.price_kzt
+                        + psu.price_kzt
+                        + ssd.price_kzt
+                        + (gpu.price_kzt if gpu is not None else 0)
+                    )
+                    if price > budget_kzt:
+                        continue
+
+                    build = Build(
+                        cpu=cpu,
+                        gpu=gpu,
+                        ram=ram,
+                        motherboard=motherboard,
+                        psu=psu,
+                        ssd=ssd,
+                    )
+                    if check_build(build):
+                        continue
+
+                    score = score_build(build, profile, heavy_multitasking)
+                    if score <= 0:
+                        continue
+                    is_better = score > best_score or (score == best_score and price < best_price)
+                    if best_build is None or is_better:
+                        best_build, best_score, best_price = build, score, price
+    return best_build
+
+
 def group_by_kind(parts: list[AnyPart]) -> dict[str, list[AnyPart]]:
     """Split a mixed list of parts into {"cpu": [...], "gpu": [...], ...}."""
     by_kind: dict[str, list[AnyPart]] = {}

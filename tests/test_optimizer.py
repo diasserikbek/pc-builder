@@ -1,7 +1,7 @@
 import pytest
 
 from backend.engine.compatibility import check_build
-from backend.engine.optimizer import build_price, group_by_kind, optimize
+from backend.engine.optimizer import build_price, group_by_kind, optimize, optimize_fast
 from backend.engine.scoring import score_build
 
 
@@ -71,3 +71,17 @@ def test_on_equal_scores_the_cheaper_part_wins(part_list, parts):
     )
     build = optimize([*part_list, pricey], 400_000, "gaming_gpu_heavy")
     assert build.gpu.name != "Overpriced RX 7600"
+
+@pytest.mark.parametrize("profile", ["gaming_gpu_heavy", "gaming_cpu_heavy", "office"])
+@pytest.mark.parametrize("budget", range(200_000, 1_200_001, 50_000))
+def test_optimize_fast_matches_brute_force(part_list, budget, profile):
+    slow = optimize(part_list, budget, profile)
+    fast = optimize_fast(part_list, budget, profile)
+
+    if slow is None:
+        assert fast is None
+        return
+
+    assert fast is not None
+    assert score_build(fast, profile) == score_build(slow, profile)
+    assert build_price(fast) == build_price(slow)
