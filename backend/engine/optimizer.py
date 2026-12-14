@@ -1,8 +1,23 @@
 from itertools import product
 
 from backend.engine.compatibility import check_build
-from backend.engine.parts import AnyPart, Build
+from backend.engine.parts import PSU, AnyPart, Build
 from backend.engine.scoring import Profile, score_build
+
+
+def psu_dominates(a: PSU, b: PSU) -> bool:
+    """True if PSU a is never a worse choice than PSU b.
+
+    a must cost no more, give at least as many watts and PCIe connectors, and
+    have 12VHPWR whenever b has it. The PSU does not affect the score, so only
+    price and compatibility matter.
+    """
+    return (
+        a.price_kzt <= b.price_kzt
+        and a.wattage_w >= b.wattage_w
+        and a.pcie_8pin_connectors >= b.pcie_8pin_connectors
+        and (a.has_12vhpwr or not b.has_12vhpwr)
+    )
 
 
 def optimize_fast(
