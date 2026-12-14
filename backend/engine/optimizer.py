@@ -1,7 +1,7 @@
 from itertools import product
 
 from backend.engine.compatibility import check_build
-from backend.engine.parts import PSU, AnyPart, Build
+from backend.engine.parts import PSU, SSD, AnyPart, Build
 from backend.engine.scoring import Profile, score_build
 
 
@@ -17,6 +17,23 @@ def psu_dominates(a: PSU, b: PSU) -> bool:
         and a.wattage_w >= b.wattage_w
         and a.pcie_8pin_connectors >= b.pcie_8pin_connectors
         and (a.has_12vhpwr or not b.has_12vhpwr)
+    )
+
+
+def ssd_dominates(a: SSD, b: SSD) -> bool:
+    """True if SSD a is never a worse choice than SSD b.
+
+    a must cost no more, have at least as much capacity (the score uses it),
+    and have the same interface and form factor, so it fits the same slot.
+    Only fields that affect the score or compatibility are compared: PCIe
+    generation is ignored because the score ignores it. Update this if
+    scoring changes.
+    """
+    return (
+        a.price_kzt <= b.price_kzt
+        and a.capacity_gb >= b.capacity_gb
+        and a.interface == b.interface
+        and a.form_factor == b.form_factor
     )
 
 
