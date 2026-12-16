@@ -1,7 +1,14 @@
 import pytest
 
 from backend.engine.compatibility import check_build
-from backend.engine.optimizer import build_price, group_by_kind, optimize, optimize_fast
+from backend.engine.optimizer import (
+    build_price,
+    group_by_kind,
+    optimize,
+    optimize_fast,
+    prune_dominated,
+    ssd_dominates,
+)
 from backend.engine.scoring import score_build
 
 
@@ -72,6 +79,7 @@ def test_on_equal_scores_the_cheaper_part_wins(part_list, parts):
     build = optimize([*part_list, pricey], 400_000, "gaming_gpu_heavy")
     assert build.gpu.name != "Overpriced RX 7600"
 
+
 @pytest.mark.parametrize("profile", ["gaming_gpu_heavy", "gaming_cpu_heavy", "office"])
 @pytest.mark.parametrize("budget", range(200_000, 1_200_001, 50_000))
 def test_optimize_fast_matches_brute_force(part_list, budget, profile):
@@ -85,3 +93,13 @@ def test_optimize_fast_matches_brute_force(part_list, budget, profile):
     assert fast is not None
     assert score_build(fast, profile) == score_build(slow, profile)
     assert build_price(fast) == build_price(slow)
+
+
+def test_prune_keeps_exactly_one_of_identical_parts(parts):
+    # Two identical SSDs (same price and specs) dominate each other. Pruning must
+    # keep one of them, the earlier in the list, and never drop both.
+    original = parts["Kingston NV3 1TB"]
+    twin = original.model_copy(update={"name": "Twin"})
+
+    assert prune_dominated([original, twin], ssd_dominates) == [original]
+    assert prune_dominated([twin, original], ssd_dominates) == [twin]
