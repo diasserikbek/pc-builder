@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from itertools import product
 
 from backend.engine.compatibility import check_build
@@ -35,6 +36,30 @@ def ssd_dominates(a: SSD, b: SSD) -> bool:
         and a.interface == b.interface
         and a.form_factor == b.form_factor
     )
+
+
+def prune_dominated(
+    parts: list[AnyPart],
+    dominates: Callable[[AnyPart, AnyPart], bool],
+) -> list[AnyPart]:
+    """The parts that no other part dominates, in their original order.
+
+    If two parts dominate each other (they are equally good, e.g. the same SSD
+    from two shops at the same price), the one earlier in the list is kept.
+    """
+    kept = []
+    for i, b in enumerate(parts):
+        dominated = False
+        for j, a in enumerate(parts):
+            if a is b or not dominates(a, b):
+                continue
+            strictly_better = not dominates(b, a)
+            if strictly_better or j < i:
+                dominated = True
+                break
+        if not dominated:
+            kept.append(b)
+    return kept
 
 
 def optimize_fast(
