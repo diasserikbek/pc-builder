@@ -1,8 +1,9 @@
 from collections.abc import Callable
 from itertools import product
 
+from backend.engine.benchmarks import load_benchmarks
 from backend.engine.compatibility import check_build
-from backend.engine.parts import PSU, SSD, AnyPart, Build
+from backend.engine.parts import GPU, PSU, SSD, AnyPart, Build
 from backend.engine.scoring import Profile, score_build
 
 
@@ -38,6 +39,25 @@ def ssd_dominates(a: SSD, b: SSD) -> bool:
     )
 
 
+def gpu_dominates(a: GPU, b: GPU) -> bool:
+    """True if GPU a is never a worse choice than GPU b.
+
+    a must cost no more, be at least as fast (benchmark perf of its chip), and
+    be no harder to power: no more watts, no higher recommended PSU, no more
+    PCIe connectors, and need 12VHPWR only if b does. VRAM is ignored because
+    the score ignores it. Update this if scoring changes.
+    """
+    benchmarks = load_benchmarks()
+    return (
+        a.price_kzt <= b.price_kzt
+        and benchmarks.gpu[a.chip].perf >= benchmarks.gpu[b.chip].perf
+        and a.power_w <= b.power_w
+        and a.recommended_psu_w <= b.recommended_psu_w
+        and a.pcie_8pin_connectors <= b.pcie_8pin_connectors
+        and (not a.needs_12vhpwr or b.needs_12vhpwr)
+    )
+
+
 def prune_dominated(
     parts: list[AnyPart],
     dominates: Callable[[AnyPart, AnyPart], bool],
@@ -65,6 +85,8 @@ def prune_dominated(
 def optimize_fast(
     parts: list[AnyPart], budget_kzt: int, profile: Profile, heavy_multitasking: bool = False):
     by_kind = group_by_kind(parts)
+    by_kind["psu"] = prune_dominated(by_kind["psu"], psu_dominates)
+    by_kind["ssd"] = prune_dominated(by_kind["ssd"], ssd_dominates)
     best_build, best_score, best_price = None, 0.0, 0
 
     for cpu in by_kind["cpu"]:
