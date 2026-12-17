@@ -87,6 +87,7 @@ def optimize_fast(
     by_kind = group_by_kind(parts)
     by_kind["psu"] = prune_dominated(by_kind["psu"], psu_dominates)
     by_kind["ssd"] = prune_dominated(by_kind["ssd"], ssd_dominates)
+    by_kind["gpu"] = prune_dominated(by_kind["gpu"], gpu_dominates)
     best_build, best_score, best_price = None, 0.0, 0
 
     for cpu in by_kind["cpu"]:
