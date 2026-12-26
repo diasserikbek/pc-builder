@@ -1,10 +1,12 @@
+from typing import Literal
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 
 from backend.engine.catalog import load_parts
 from backend.engine.optimizer import optimize_fast
 from backend.engine.parts import Build
-from backend.llm.intent import Game, UserIntent, to_engine_request
+from backend.llm.intent import Game, UserIntent, missing_info, to_engine_request
 
 app = FastAPI(title="PC Builder KZ", version="0.1.0")
 
@@ -24,14 +26,29 @@ class BuildRequest(BaseModel):
     text: str
 
 
+class BuildResponse(BaseModel):
+    status: Literal["ok", "needs_info", "no_build"]
+    build: Build | None = None
+    missing: list[str] = []
+    warnings: list[str] = []
+
+
 @app.post("/build")
-def create_build(request: BuildRequest) -> Build | None:
+def create_build(request: BuildRequest) -> BuildResponse:
     intent = fake_parse_intent(request.text)
+    missing = missing_info(intent)
+    if missing:
+        return BuildResponse(status="needs_info", missing=missing)
+
     engine_request = to_engine_request(intent)
-    parts = load_parts()
-    return optimize_fast(
-        parts,
+    best = optimize_fast(
+        load_parts(),
         engine_request.max_price_kzt,
         engine_request.profile,
         engine_request.heavy_multitasking,
     )
+
+    if best is None:
+        return BuildResponse(status="no_build", warnings=engine_request.warnings)
+
+    return BuildResponse(status="ok", build=best, warnings=engine_request.warnings)
