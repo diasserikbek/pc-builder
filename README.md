@@ -22,9 +22,9 @@ The LLM never picks parts. It only interprets the request and explains the resul
 - [ ] Parts you already own are fixed constraints that cost nothing
 - [ ] Re-optimizing after a budget change swaps as few parts as possible
 - [ ] LLM intent parser and explanations behind a provider-agnostic interface
-- [ ] FastAPI endpoints
+- [x] FastAPI endpoints
 - [ ] Eval suite of test requests and scoring scripts
-- [ ] Web frontend
+- [x] Web frontend (plain HTML, CSS and JavaScript)
 
 v1 covers the CPU, GPU, motherboard, RAM, PSU and SSD.
 
@@ -42,7 +42,7 @@ backend/
   llm/        intent parser, agent, explanations, model interface
   api/        FastAPI app
 evals/        test requests and scoring scripts
-frontend/     (not started)
+frontend/     the page, served by FastAPI at /
 docs/         design decisions log
 tests/        pytest suite
 ```
@@ -55,5 +55,5 @@ docker compose up -d db       # Postgres 16 + pgvector
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 pytest
-uvicorn backend.api.main:app --reload
+uvicorn backend.api.main:app --reload   # then open http://127.0.0.1:8000
 ```

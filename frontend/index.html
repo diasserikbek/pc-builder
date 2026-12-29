@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PC Builder KZ</title>
+    <meta name="description" content="Describe the PC you need and your budget in tenge, and get a set of parts that fit together.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <h1>What is the PC for, and how much can you spend?</h1>
+
+      <form id="build-form">
+        <label for="request">Describe it in your own words, in Russian, Kazakh or English</label>
+        <textarea id="request" rows="3" maxlength="1000" required
+          placeholder="ПК для Cyberpunk и учёбы, до 500к"></textarea>
+        <button type="submit" id="submit">Build my PC</button>
+      </form>
+
+      <!-- Remove this note when the real parser replaces fake_parse_intent. -->
+      <p class="demo-note">
+        Demo: messages aren't read yet. Every request gets a build for Cyberpunk 2077 with a
+        budget of 500 000 ₸.
+      </p>
+
+      <!-- app.js fills this in. aria-live makes screen readers announce the change. -->
+      <section id="result" aria-live="polite"></section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -110,3 +110,9 @@ Newest last. Each entry: date, decision, why, alternatives considered.
 - **Uses outside v1** (video editing, 3D rendering, streaming, machine learning, laptops): the closest profile, plus a warning that says what isn't considered. Streaming also sets heavy multitasking.
 **Why:** LLM output varies and is hard to test, so the LLM only reads. Currency math, the tolerance and the profile rules are plain functions with unit tests. The 5% tolerance lives in code, not in the prompt, so the same request always gets the same limit. `Literal` types and `extra="forbid"` make Pydantic reject anything the LLM invents.
 **Alternatives:** Let the LLM output the final budget in tenge and the profile directly. Rejected: untestable, and the LLM doesn't know the exchange rate. Refuse uses outside v1. Rejected: a close build with an honest warning is more useful. FPS targets per game and owned parts are left for later (v2 and week 4).
+
+## 2026-12-29: `/build` returns a status, and the page is plain HTML
+
+**Decision:** `POST /build` always returns the same shape with a `status`: `ok`, `needs_info` or `no_build`. All three are HTTP 200, and error codes are kept for broken requests. The page is plain HTML, CSS and JavaScript, served by FastAPI. Its current style is a first version and will change.
+**Why:** The page has to know why there is no build: ask a question, or suggest a bigger budget. One page with one form doesn't need a framework or a build step.
+**Alternatives:** Return `Build | None`. Rejected: `null` doesn't say what went wrong. React: possible later without changing the API.

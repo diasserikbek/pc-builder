@@ -58,3 +58,19 @@ def test_5percent_allowance(monkeypatch):
     assert response.json()["status"] == "ok"
     assert response.json()["build"] is not None
     assert response.json()["build"]["gpu"]["chip"] == "RX 7800 XT"
+
+
+def test_total_is_the_sum_of_the_parts(monkeypatch):
+    use_intent(monkeypatch, UserIntent(games=[CYBERPUNK], budget_amount=500_000))
+
+    data = client.post("/build", json={"text": "ПК за 500к"}).json()
+
+    prices = [part["price_kzt"] for part in data["build"].values() if part is not None]
+    assert data["total_price_kzt"] == sum(prices)
+
+
+def test_the_page_is_served():
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]

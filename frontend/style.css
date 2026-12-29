@@ -1,0 +1,216 @@
+:root {
+  color-scheme: light;
+  --aluminium: #e6ecee;
+  --surface: #f8fafa;
+  --ink: #0f2f37;
+  --ink-soft: #48636a;
+  --line: #bccacd;
+  --teal: #0a6f80;
+  --teal-dark: #075462;
+  --gold: #e8a600;
+
+  /* One color per part, shared by the bar and the list. */
+  --cpu: #0a6f80;
+  --motherboard: #5fa3af;
+  --ram: #a5cbd1;
+  --gpu: var(--gold);
+  --psu: #7d8f94;
+  --ssd: #24424a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--aluminium);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 "Golos Text", "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vw, 5rem) 1.25rem 4rem;
+}
+
+h1 {
+  max-width: 18ch;
+  margin: 0 0 2rem;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* The request */
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 1.1875rem;
+  resize: vertical;
+}
+
+textarea::placeholder {
+  color: #6a8087;
+}
+
+button {
+  margin-top: 0.875rem;
+  padding: 0.8125rem 1.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--teal);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--teal-dark);
+}
+
+button:disabled {
+  background: var(--ink-soft);
+  cursor: progress;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.demo-note {
+  max-width: 60ch;
+  margin: 1.25rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* The answer */
+
+#result:not(:empty) {
+  margin-top: 3rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.message {
+  max-width: 60ch;
+  margin: 0.5rem 0 0;
+}
+
+.warning {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--gold);
+  background: var(--surface);
+}
+
+.bar {
+  display: flex;
+  gap: 3px;
+  height: 3.5rem;
+  margin: 1.25rem 0 0.75rem;
+  transform-origin: left;
+  animation: fill 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bar span {
+  min-width: 4px;
+  background: var(--part);
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.parts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parts li {
+  display: grid;
+  grid-template-columns: 0.875rem 7.5rem 1fr auto;
+  gap: 0 0.875rem;
+  align-items: baseline;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.swatch {
+  width: 0.875rem;
+  height: 0.875rem;
+  background: var(--part);
+}
+
+.kind {
+  color: var(--ink-soft);
+}
+
+.name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.specs {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.price-note {
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 34rem) {
+  .parts li {
+    grid-template-columns: 0.875rem 1fr auto;
+  }
+
+  .name {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}
