@@ -1,0 +1,112 @@
+[
+  {
+    "text": "Deadlock 500к",
+    "expected": {
+      "budget_amount": 500000,
+      "budget_currency": "KZT",
+      "budget_is_strict": false,
+      "games": ["Deadlock"],
+      "uses": ["gaming"],
+      "wants_laptop": false
+    }
+  },
+  {
+    "text": "Салам нужен игровой комп пол мульта в кармане имеется",
+    "expected": {
+      "budget_amount": 500000,
+      "budget_currency": "KZT",
+      "budget_is_strict": false,
+      "games": [],
+      "uses": ["gaming"],
+      "wants_laptop": false
+    }
+  },
+  {
+    "text": "Требуется оффисный компьютер максимум 200к",
+    "expected": {
+      "budget_amount": 200000,
+      "budget_currency": "KZT",
+      "budget_is_strict": true,
+      "games": [],
+      "uses": ["office"],
+      "wants_laptop": false
+    }
+  },
+  {
+    "text": "Компьютер керек еді балама игровой примерно 700 мын тг",
+    "expected": {
+      "budget_amount": 700000,
+      "budget_currency": "KZT",
+      "budget_is_strict": false,
+      "games": [],
+      "uses": ["gaming"],
+      "wants_laptop": false
+    }
+  },
+  {
+    "text": "I need a pc preferably for heavy games like baldurs gate my budget is 3000$",
+    "expected": {
+      "budget_amount": 3000,
+      "budget_currency": "USD",
+      "budget_is_strict": false,
+      "games": ["Baldur's Gate 3"],
+      "uses": ["gaming"],
+      "wants_laptop": false
+    }
+  },
+  {
+    "text": "Нужен комп играю в такие игры как deadlock, baldurs gate 3, pubg",
+    "expected": {
+      "budget_amount": null,
+      "budget_currency": "KZT",
+      "budget_is_strict": false,
+      "games": ["Deadlock", "Baldur's Gate 3", "PUBG"],
+      "uses": ["gaming"],
+      "wants_laptop": false
+    }
+  },
+  {
+    "text": "I need a pc for programming especially for ML that would not be expensive around 1200$",
+    "expected": {
+      "budget_amount": 1200,
+      "budget_currency": "USD",
+      "budget_is_strict": false,
+      "games": [],
+      "uses": ["coding", "machine_learning"],
+      "wants_laptop": false
+    }
+  },
+  {
+    "text": "I need gaming pc for heavy games like cyberpunk, baldurs gate 3",
+    "expected": {
+      "budget_amount": null,
+      "budget_currency": "KZT",
+      "budget_is_strict": false,
+      "games": ["Cyberpunk 2077", "Baldur's Gate 3"],
+      "uses": ["gaming"],
+      "wants_laptop": false
+    }
+  },
+  {
+    "text": "I need laptop for studying around 1500$",
+    "expected": {
+      "budget_amount": 1500,
+      "budget_currency": "USD",
+      "budget_is_strict": false,
+      "games": [],
+      "uses": ["office"],
+      "wants_laptop": true
+    }
+  },
+  {
+    "text": "Мой компьютер сломался и короче мне нужен новый хателось бы играть в такие игрв как дота 2 кс и иногда майнкрафт с пацанами",
+    "expected": {
+      "budget_amount": null,
+      "budget_currency": "KZT",
+      "budget_is_strict": false,
+      "games": ["Dota 2", "Counter-Strike 2", "Minecraft"],
+      "uses": ["gaming"],
+      "wants_laptop": false
+    }
+  }
+]
