@@ -1,5 +1,6 @@
 import anthropic
 
+from backend.config import get_settings
 from backend.llm.intent import UserIntent
 
 SYSTEM_PROMPT = """\
@@ -27,17 +28,30 @@ Uses: studying and office work are "office"; programming is "coding"; "монт�
 "video_editing"; "стрим" is "streaming"; neural networks and AI training are \
 "machine_learning". Anything else that isn't gaming goes to "other"."""
 
-def parse_intent(text, client = None) -> UserIntent:
+
+def make_client() -> anthropic.Anthropic:
+    """A Claude client that uses the key from .env."""
+    key = get_settings().anthropic_api_key
+    if key is None:
+        raise RuntimeError("ANTHROPIC_API_KEY is missing. Add it to .env.")
+    return anthropic.Anthropic(api_key=key.get_secret_value())
+
+
+def parse_intent(text: str, client: anthropic.Anthropic | None = None) -> UserIntent:
+    """Ask Claude what the user wants. Tests pass a fake client, so they never call the API.
+
+    Raises ValueError if Claude refuses to answer.
+    """
     if client is None:
-        client = anthropic.Anthropic()
+        client = make_client()
     response = client.messages.parse(
-        model="claude-opus-5-5",
+        model=get_settings().llm_model,
         max_tokens=16000,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": text}],
         output_format=UserIntent,
         output_config={"effort": "low"},
-        )
+    )
     if response.stop_reason == "refusal":
         raise ValueError("The model refused to answer the question.")
     return response.parsed_output
