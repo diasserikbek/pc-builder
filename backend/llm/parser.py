@@ -33,8 +33,8 @@ def make_client() -> anthropic.Anthropic:
     """A Claude client that uses the key from .env."""
     key = get_settings().anthropic_api_key
     if key is None:
-        raise RuntimeError("ANTHROPIC_API_KEY is missing. Add it to .env.")
-    return anthropic.Anthropic(api_key=key.get_secret_value())
+        raise anthropic.AnthropicError("ANTHROPIC_API_KEY is missing. Add it to .env.")
+    return anthropic.Anthropic(api_key=key.get_secret_value(), timeout=30)
 
 
 def parse_intent(text: str, client: anthropic.Anthropic | None = None) -> UserIntent:

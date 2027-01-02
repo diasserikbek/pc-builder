@@ -11,6 +11,16 @@ from backend.engine.parts import AnyPart, Build
 FIXTURE = Path(__file__).parent / "fixtures" / "parts.json"
 
 
+@pytest.fixture(autouse=True)
+def no_real_api_calls(monkeypatch):
+    """A test that forgets its fake fails here instead of spending credits."""
+
+    def blocked():
+        raise AssertionError("This test tried to call the real Claude API.")
+
+    monkeypatch.setattr("backend.llm.parser.make_client", blocked)
+
+
 @pytest.fixture(scope="session")
 def parts():
     """Every fixture part, looked up by its exact name."""

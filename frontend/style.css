@@ -96,13 +96,6 @@ button:disabled {
   outline-offset: 2px;
 }
 
-.demo-note {
-  max-width: 60ch;
-  margin: 1.25rem 0 0;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
 /* The answer */
 
 #result:not(:empty) {

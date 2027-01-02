@@ -1,14 +1,16 @@
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI
+import anthropic
+from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 from backend.engine.catalog import load_parts
 from backend.engine.optimizer import build_price, optimize_fast
 from backend.engine.parts import Build
-from backend.llm.intent import Game, UserIntent, missing_info, to_engine_request
+from backend.llm.intent import missing_info, to_engine_request
+from backend.llm.parser import parse_intent
 
 FRONTEND_DIR = Path(__file__).parents[2] / "frontend"
 
@@ -20,14 +22,10 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-def fake_parse_intent(text: str) -> UserIntent:
-    return UserIntent(
-        games=[Game(name="Cyberpunk 2077", demand="gpu_heavy")], budget_amount=500_000
-    )
-
-
 class BuildRequest(BaseModel):
-    text: str
+    model_config = ConfigDict(str_strip_whitespace=True)  # only spaces counts as empty
+
+    text: str = Field(min_length=1, max_length=1000)  # every character costs money
 
 
 class BuildResponse(BaseModel):
@@ -40,7 +38,13 @@ class BuildResponse(BaseModel):
 
 @app.post("/build")
 def create_build(request: BuildRequest) -> BuildResponse:
-    intent = fake_parse_intent(request.text)
+    try:
+        intent = parse_intent(request.text)
+    except anthropic.AnthropicError as error:  # no internet, no credits, a wrong key, ...
+        raise HTTPException(503, "The language model is unavailable.") from error
+    except ValueError as error:  # Claude refused, or its answer didn't fit UserIntent
+        raise HTTPException(422, "The message couldn't be understood.") from error
+
     missing = missing_info(intent)
     if missing:
         return BuildResponse(status="needs_info", missing=missing)

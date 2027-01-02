@@ -27,6 +27,16 @@ const QUESTIONS = {
   use: "Add what you'll use the PC for: games, studying, programming.",
 };
 
+// What to show when the API answers with an error, by HTTP status.
+const ERRORS = {
+  422: [
+    "This message couldn't be read",
+    "Describe the PC in other words: what it's for and how much you can spend.",
+  ],
+  503: ["The service is unavailable", "Your message wasn't read. Try again in a minute."],
+  other: ["The build didn't load", "Check your connection, then press the button again."],
+};
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault(); // without this, the browser would reload the page
   button.disabled = true;
@@ -37,10 +47,8 @@ form.addEventListener("submit", async (event) => {
     showAnswer(answer);
   } catch (error) {
     console.error(error);
-    result.replaceChildren(
-      element("h2", "", "The build didn't load"),
-      element("p", "message", "Check that the server is running, then press the button again."),
-    );
+    const [title, advice] = ERRORS[error.status] ?? ERRORS.other;
+    result.replaceChildren(element("h2", "", title), element("p", "message", advice));
   } finally {
     button.disabled = false;
     button.textContent = "Build my PC";
@@ -55,7 +63,9 @@ async function requestBuild(text) {
     body: JSON.stringify({ text: text }),
   });
   if (!response.ok) {
-    throw new Error(`The API answered with status ${response.status}`);
+    const error = new Error(`The API answered with status ${response.status}`);
+    error.status = response.status;
+    throw error;
   }
   return response.json();
 }
@@ -72,7 +82,7 @@ function showAnswer(answer) {
   } else if (answer.status === "no_build") {
     result.append(
       element("h2", "", "No PC fits this budget"),
-      element("p", "message", "Raise the budget, or describe a lighter use such as office work."),
+      element("p", "message", "Try a bigger budget. The catalog is still small, so cheaper parts may be missing."),
     );
   } else {
     showBuild(answer);
